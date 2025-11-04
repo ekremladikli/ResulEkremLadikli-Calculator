@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EkremLadikliCalculator.MainPage"
+             BackgroundColor="#1C1C1C"> 
+
+    
+    <ContentPage.Resources>
+     
+        <Style x:Key="SayiButonuStili" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#505050" /> 
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontSize" Value="32" />
+            <Setter Property="CornerRadius" Value="40" />
+        </Style>
+
+        
+        <Style x:Key="OperatorButonuStili" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#2CAAE1" /> 
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontSize" Value="32" />
+            <Setter Property="CornerRadius" Value="40" />
+        </Style>
+
+        
+        <Style x:Key="TemizleButonuStili" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#144B8E" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontSize" Value="32" />
+            <Setter Property="CornerRadius" Value="40" />
+        </Style>
+    </ContentPage.Resources>
+    
+
+    <Grid RowDefinitions="*,*" Padding="10" RowSpacing="5">
+
+        
+        <Label x:Name="EkranLabel"
+               Text="0"
+               TextColor="White"
+               FontSize="80"
+               HorizontalTextAlignment="End"
+               VerticalTextAlignment="End"
+               LineBreakMode="NoWrap"
+               Grid.Row="0"
+               Margin="0,0,20,0"/>
+
+        
+        <Grid Grid.Row="1" ColumnSpacing="10" RowSpacing="10"
+              RowDefinitions="*,*,*,*,*"
+              ColumnDefinitions="*,*,*,*">
+
+            
+            <Button Text="CE" Grid.Row="0" Grid.Column="0" Clicked="TemizleEntryButonu_Clicked" Style="{StaticResource TemizleButonuStili}" />
+            <Button Text="C" Grid.Row="0" Grid.Column="1" Clicked="TemizleButonu_Clicked" Style="{StaticResource TemizleButonuStili}" />
+            <Button Text="X" Grid.Row="0" Grid.Column="2" Clicked="OperatorButonu_Clicked" Style="{StaticResource OperatorButonuStili}" />
+            <Button Text="/" Grid.Row="0" Grid.Column="3" Clicked="OperatorButonu_Clicked" Style="{StaticResource OperatorButonuStili}" />
+
+           
+            <Button Text="7" Grid.Row="1" Grid.Column="0" Clicked="RakamButonu_Clicked" Style="{StaticResource SayiButonuStili}" />
+            <Button Text="8" Grid.Row="1" Grid.Column="1" Clicked="RakamButonu_Clicked" Style="{StaticResource SayiButonuStili}" />
+            <Button Text="9" Grid.Row="1" Grid.Column="2" Clicked="RakamButonu_Clicked" Style="{StaticResource SayiButonuStili}" />
+            <Button Text="-" Grid.Row="1" Grid.Column="3" Clicked="OperatorButonu_Clicked" Style="{StaticResource OperatorButonuStili}" />
+            
+            
+            <Button Text="4" Grid.Row="2" Grid.Column="0" Clicked="RakamButonu_Clicked" Style="{StaticResource SayiButonuStili}" />
+            <Button Text="5" Grid.Row="2" Grid.Column="1" Clicked="RakamButonu_Clicked" Style="{StaticResource SayiButonuStili}" />
+            <Button Text="6" Grid.Row="2" Grid.Column="2" Clicked="RakamButonu_Clicked" Style="{StaticResource SayiButonuStili}" />
+            <Button Text="+" Grid.Row="2" Grid.Column="3" Clicked="OperatorButonu_Clicked" Style="{StaticResource OperatorButonuStili}" />
+
+            
+            <Button Text="1" Grid.Row="3" Grid.Column="0" Clicked="RakamButonu_Clicked" Style="{StaticResource SayiButonuStili}" />
+            <Button Text="2" Grid.Row="3" Grid.Column="1" Clicked="RakamButonu_Clicked" Style="{StaticResource SayiButonuStili}" />
+            <Button Text="3" Grid.Row="3" Grid.Column="2" Clicked="RakamButonu_Clicked" Style="{StaticResource SayiButonuStili}" />
+
+            
+            <Button Text="0" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3" Clicked="RakamButonu_Clicked" Style="{StaticResource SayiButonuStili}" />
+            
+          
+            <Button Text="=" Grid.Row="3" Grid.Column="3" Grid.RowSpan="2" Clicked="EsittirButonu_Clicked" Style="{StaticResource OperatorButonuStili}" />
+
+        </Grid>
+    </Grid>
+</ContentPage>

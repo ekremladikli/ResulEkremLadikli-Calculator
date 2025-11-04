@@ -1,0 +1,2 @@
+[assembly: XmlnsDefinition("http://schemas.microsoft.com/dotnet/maui/global", "EkremLadikliCalculator")]
+[assembly: XmlnsDefinition("http://schemas.microsoft.com/dotnet/maui/global", "EkremLadikliCalculator.Pages")]

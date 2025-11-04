@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EkremLadikliCalculator")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+cd46ad7f5c2857f84f425ee26eb31d26a4face72")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+b4de9c3069cd6a05644df82a4b85e70b0e4de266")]
 [assembly: System.Reflection.AssemblyProductAttribute("EkremLadikliCalculator")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EkremLadikliCalculator")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

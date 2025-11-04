@@ -1,58 +1,49 @@
-﻿namespace EkremLadikliCalculator;
-
+﻿namespace EkremLadikliCalculator; 
 public partial class MainPage : ContentPage
 {
-  
+
     double ilkSayi = 0;
-    double ikinciSayi = 0;
-    string mevcutOperator = "";
-    bool yeniSayiGiriliyor = true; 
+    string secilenOperator = "";
 
     public MainPage()
     {
         InitializeComponent();
-        Temizle(); 
     }
 
-    
-    private void RakamButonu_Clicked(object? sender, EventArgs e)
+
+    private void Operator_Tiklandi(object? sender, EventArgs e)
     {
        
-        Button? buton = sender as Button; 
+        if (!double.TryParse(GirisKutusu.Text, out ilkSayi))
+        {
+            SonucEtiketi.Text = "Hata: Geçerli bir ilk sayı girin.";
+            return;
+        }
 
+
+        Button buton = (Button)sender;
+        secilenOperator = buton.Text;
+        GirisKutusu.Text = string.Empty; 
+        SonucEtiketi.Text = $"İlk sayı: {ilkSayi} / İşlem: {secilenOperator}";
+    }
+    
+    private void Esittir_Tiklandi(object? sender, EventArgs e)
+    {
+        if (!double.TryParse(GirisKutusu.Text, out double ikinciSayi))
+        {
+            SonucEtiketi.Text = "Hata: Geçerli bir ikinci sayı girin.";
+            return;
+        }
         
-        string basilanRakam = buton?.Text ?? ""; 
-
-        if (EkranLabel.Text == "0" || yeniSayiGiriliyor)
+        if (string.IsNullOrEmpty(secilenOperator))
         {
-            EkranLabel.Text = basilanRakam;
-            yeniSayiGiriliyor = false;
+            SonucEtiketi.Text = "Hata: Önce bir işlem seçmelisiniz.";
+            return;
         }
-        else
-        {
-            if (EkranLabel.Text.Length < 10)
-            {
-                EkranLabel.Text += basilanRakam;
-            }
-        }
-    }
-
-
-    private void OperatorButonu_Clicked(object? sender, EventArgs e)
-    {
-        Button? buton = sender as Button; 
-
-        ilkSayi = double.Parse(EkranLabel.Text);
-        mevcutOperator = buton?.Text ?? ""; 
-        yeniSayiGiriliyor = true;
-    }
-    private void EsittirButonu_Clicked(object? sender, EventArgs e)
-    {
-        ikinciSayi = double.Parse(EkranLabel.Text);
 
         double sonuc = 0;
         
-        switch (mevcutOperator)
+        switch (secilenOperator)
         {
             case "+":
                 sonuc = ilkSayi + ikinciSayi;
@@ -60,42 +51,21 @@ public partial class MainPage : ContentPage
             case "-":
                 sonuc = ilkSayi - ikinciSayi;
                 break;
-            case "X":
+            case "*":
                 sonuc = ilkSayi * ikinciSayi;
                 break;
             case "/":
                 if (ikinciSayi == 0)
                 {
-                    EkranLabel.Text = "Hata";
-                    yeniSayiGiriliyor = true;
-                    return; 
+                    SonucEtiketi.Text = "Hata: Sıfıra bölünemez!";
+                    return;
                 }
                 sonuc = ilkSayi / ikinciSayi;
                 break;
         }
-        
-        EkranLabel.Text = sonuc.ToString();
-        ilkSayi = sonuc;
-        yeniSayiGiriliyor = true;
-    }
-
-    private void TemizleButonu_Clicked(object? sender, EventArgs e)
-    {
-        Temizle(); 
-    }
-
-    private void TemizleEntryButonu_Clicked(object? sender, EventArgs e)
-    {
-        EkranLabel.Text = "0";
-        yeniSayiGiriliyor = true;
-    }
-
-    private void Temizle()
-    {
-        ilkSayi = 0;
-        ikinciSayi = 0;
-        mevcutOperator = "";
-        yeniSayiGiriliyor = true;
-        EkranLabel.Text = "0";
+        SonucEtiketi.Text = sonuc.ToString();
+        GirisKutusu.Text = sonuc.ToString();
+        secilenOperator = "";
     }
 }
+
